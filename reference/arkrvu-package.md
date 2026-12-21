@@ -16,3 +16,7 @@ Useful links:
 
 **Maintainer**: Andrew Bruce <andrewallenbruce@gmail.com> \[copyright
 holder\]
+
+Authors:
+
+- Andrew Bruce <andrewallenbruce@gmail.com> \[copyright holder\]

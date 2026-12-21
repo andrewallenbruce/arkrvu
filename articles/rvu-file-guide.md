@@ -12,6 +12,7 @@ Compute a Customary Charge Conversion Factor for a physician with the
 following charge history:
 
 ``` r
+
 charges <- data.frame(
   procedure = 1:5,
   charge = c(5, 12, 35, 20, 8),
@@ -33,6 +34,7 @@ For each procedure, divide the customary `charge` by the relative
 `value`, then multiply the result by that procedure’s `frequency`:
 
 ``` r
+
 charges <- collapse::mtt(charges, calculation = (charge / value) * frequency)
 charges
 ```
@@ -47,6 +49,7 @@ charges
 Divide the sum of the `calculation` by the sum of the `frequency`:
 
 ``` r
+
 sum(charges$calculation) / sum(charges$frequency)
 ```
 
