@@ -6,8 +6,8 @@ library(northstar)
 library(marquee)
 
 expand_date <- function(x) {
-  from = collapse::fmin(x)
-  to = collapse::fmax(x)
+  from <- collapse::fmin(x)
+  to <- collapse::fmax(x)
 
   timeplyr::time_seq(
     lubridate::floor_date(from, unit = "year"),

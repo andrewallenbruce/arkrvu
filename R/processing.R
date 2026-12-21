@@ -4,14 +4,10 @@
 #' website. Used internally to populate and update the `rvu_zip_links` dataset.
 #'
 #' @param x `<data.frame>` output of [download_rvu_zip_links()]
-#'
 #' @returns `<tibble>` containing information about RVU source files
-#'
 #' @examplesIf FALSE
 #' parse_rvu_zip_links(download_rvu_zip_links(2024))
-#'
 #' @keywords internal
-#'
 #' @export
 parse_rvu_zip_links <- function(x) {
   x <- purrr::map(x, \(x) {

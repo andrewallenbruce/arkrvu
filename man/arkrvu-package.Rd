@@ -20,5 +20,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Andrew Bruce \email{andrewallenbruce@gmail.com} [copyright holder]
 
+Authors:
+\itemize{
+  \item Andrew Bruce \email{andrewallenbruce@gmail.com} [copyright holder]
+}
+
 }
 \keyword{internal}

@@ -1,15 +1,10 @@
 #' RVU Lookup by Date of Service, HCPCS, and Place of Service
 #'
 #' @param dos `<date>` date of service; YYYY-MM-DD
-#'
 #' @param hcpcs `<chr>` HCPCS code or vector of HCPCS codes
-#'
 #' @param pos `<chr>` Place of Service indicator; `Facility` or `Non-Facility`
-#'
 #' @param ... additional arguments
-#'
 #' @returns `<tibble>` containing RVU values for specified parameters
-#'
 #' @examples
 #' rvu_lookup(dos = "2024-03-31", hcpcs = "99215", pos = "Non-Facility")
 #' rvu_lookup(dos = "2023-02-28", hcpcs = "99215", pos = "Facility")

@@ -1,13 +1,9 @@
 #' RVU Information Tables
 #'
 #' @param years `<int>` RVU source file year
-#'
 #' @param dos `<Date>` Date of Service, in the form YYYY-MM-DD
-#'
 #' @name link_tables
-#'
 #' @returns `<tibble>` containing RVU information
-#'
 #' @examples
 #' rvu_link_table()
 #' rvu_zip_links()

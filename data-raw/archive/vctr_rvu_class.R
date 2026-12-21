@@ -41,16 +41,16 @@ total <- function(
   sum(xmult) * cf # 2691.514
 }
 
-wrvu = 6.26 # Work RVU
-wgpci = 1 # Work GPCI
+wrvu <- 6.26 # Work RVU
+wgpci <- 1 # Work GPCI
 
-pgpci = 0.883 # Practice GPCI
-prvu = 4.36 # Practice RVU
+pgpci <- 0.883 # Practice GPCI
+prvu <- 4.36 # Practice RVU
 
-mrvu = 0.99 # Malpractice RVU
-mgpci = 1.125 # Malpractice GPCI
+mrvu <- 0.99 # Malpractice RVU
+mgpci <- 1.125 # Malpractice GPCI
 
-cf = 32.744 # Conversion Factor
+cf <- 32.744 # Conversion Factor
 
 rvu <- c(w = 6.26, p = 4.36, m = 0.99)
 gpci <- c(w = 1, p = 0.883, m = 1.125)
