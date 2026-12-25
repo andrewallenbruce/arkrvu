@@ -6,12 +6,81 @@
 #' @param x `<data.frame>` output of [download_rvu_zip_links()]
 #' @returns `<tibble>` containing information about RVU source files
 #' @examplesIf FALSE
-#' parse_rvu_zip_links(download_rvu_zip_links(2024))
+#' process_rvu_zip_links(download_rvu_zip_links(2024))
 #' @keywords internal
 #' @export
-parse_rvu_zip_links <- function(x) {
-  x <- purrr::map(x, \(x) {
-    fastplyr::new_tbl(
+process_rvu_zip_links <- function(x) {
+  x <- purrr::map(x, parse_rvu_zip_link) |>
+    collapse::rowbind() |>
+    collapse::qTBL()
+
+  x <- collapse::av(
+    x,
+    column = cheapr::case(
+      stringr::str_detect(
+        x$info,
+        "Physician Fee Schedule|PFS Relative Value Files|revised|revisions|changes"
+      ) ~ "description",
+      stringr::str_detect(x$info, "MB$") ~ "size",
+      stringr::str_detect(x$info, "[Uu]pdated|Posted") ~ "updated",
+      .default = "file"
+    )
+  )
+
+  x <- collapse::join(
+    collapse::ss(x, x$column %==% "file", c("url", "info")) |>
+      rlang::set_names(c("url", "file")),
+    collapse::ss(x, x$column %==% "description", c("url", "info")) |>
+      rlang::set_names(c("url", "description")),
+    on = "url"
+  ) |>
+    collapse::join(
+      collapse::ss(x, x$column %==% "size", c("url", "info")) |>
+        rlang::set_names(c("url", "size")),
+      on = "url"
+    ) |>
+    collapse::join(
+      collapse::ss(x, x$column %==% "updated", c("url", "info")) |>
+        rlang::set_names(c("url", "updated")),
+      on = "url"
+    )
+
+  x <- collapse::av(
+    x,
+    year = as.integer(
+      vctrs::vec_fill_missing(
+        stringr::str_extract(
+          x$description,
+          "2[012][0-9][0-9]"
+        )
+      )
+    )
+  )
+
+  mname <- rlang::set_names(rep.int(1:12, 2L), c(month.name, month.abb))
+  monrx <- "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+  month <- stringr::str_extract(x$description, stringr::regex(monrx))
+  month <- unname(mname[month])
+
+  x <- collapse::av(
+    x,
+    date = clock::date_build(
+      year = x$year,
+      month = cheapr::if_else_(cheapr::is_na(x$mon), 1L, x$mon),
+      day = 1L
+    )
+  )
+  collapse::colorderv(
+    x,
+    c("year", "file", "date", "updated", "size", "description", "url")
+  ) |>
+    collapse::roworderv(c("year", "file"), decreasing = TRUE)
+}
+
+#' @noRd
+parse_rvu_zip_link <- function(x) {
+  cheapr::new_df(
+    .args = list(
       url = stringr::str_c(
         "https://www.cms.gov",
         rvest::html_elements(x, css = "a") |>
@@ -25,56 +94,8 @@ parse_rvu_zip_links <- function(x) {
         collapse::funique() |>
         stringr::str_subset("Dynamic List", negate = TRUE) |>
         stringr::str_subset("File Name|Description|File Size|Downloads") |>
-        stringr::str_replace_all("\\n", " ")
-    ) |>
-      collapse::mtt(
-        col_name = cheapr::case(
-          stringr::str_detect(info, "File Name") ~ "file",
-          stringr::str_detect(info, "Description") ~ "description",
-          stringr::str_detect(info, "File Size") ~ "size",
-          stringr::str_detect(info, "Downloads") ~ "updated",
-          .default = NA_character_
-        ),
-        info = stringr::str_remove_all(
-          info,
-          "File Name |Description |File Size |Downloads "
-        )
-      ) |>
-      collapse::pivot(
-        names = "col_name",
-        values = "info",
-        how = "wider"
-      )
-  }) |>
-    collapse::rowbind(fill = TRUE)
-
-  month_name <- rlang::set_names(1:12, month.name)
-  start_rex <- "Medicare|Physician|Fee|Schedule|rates|effective|-|release"
-  month_rex <- "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
-  mdate_rex <- "\\s+(\\d{1,2}\\,\\s+)?(\\d{4})"
-
-  x |>
-    collapse::mtt(
-      date_start = stringr::str_squish(stringr::str_remove_all(
-        description,
-        stringr::regex(start_rex)
-      )) |>
-        stringr::str_extract(stringr::regex(paste0(month_rex, mdate_rex))),
-      mon = month_name[stringr::str_extract(date_start, month_rex)],
-      day = stringr::str_extract(date_start, stringr::regex("[0-9]{1,2}(?=,)")),
-      day = strtoi(cheapr::if_else_(cheapr::is_na(day), "1", day)),
-      year = strtoi(stringr::str_extract(
-        date_start,
-        stringr::regex("\\d{4}$")
-      )),
-      date_start = clock::date_build(year, mon, day)
-    ) |>
-    collapse::slt(
-      year,
-      file,
-      date_start,
-      url,
-      description
-    ) |>
-    fastplyr::f_arrange(file, fastplyr::desc(date_start))
+        stringr::str_replace_all("\\n", " ") |>
+        stringr::str_remove_all("File Name |Description |File Size |Downloads ")
+    )
+  )
 }

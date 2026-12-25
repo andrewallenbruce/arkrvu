@@ -1,10 +1,9 @@
-source(here::here("data-raw", "data_pins.R"))
-
 # Only need 2012 - Present
 # https://www.novitas-solutions.com/webcenter/portal/MedicareJH/FeeLookup
 
-x <- download_rvu_zip_links(years = 2009)
-x
+x <- download_rvu_zip_links(urls = get_pin("rvu_link_table")$url)
+z <- process_rvu_zip_link(x)
+dplyr::glimpse(z)
 
 # y <- download_rvu_zip_links(urls = x$error)
 # res <- c(x$success, c(y))
@@ -18,7 +17,7 @@ new$description
 
 links <- add_zip_link(new)
 
-pin_update(
+update_pin(
   links,
   name = "rvu_zip_links",
   title = "RVU Zip File Links",

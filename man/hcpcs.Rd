@@ -153,7 +153,5 @@ x <- c("T1503", "G0478", "81301", "69641", "0583F", "0779T", NA, "1164")
 y <- c("39503", "99215", "99140", "70010", "0222U", "V5299", "7010F")
 x[which(is_hcpcs(x))]
 x[which(!is_hcpcs(x))]
-
-fastplyr::new_tbl(hcpcs = c(x, y)) |>
-   classify_hcpcs()
+data.frame(hcpcs = c(x, y)) |> classify_hcpcs()
 }

@@ -85,23 +85,16 @@
 #'  - It's clinical efficacy is documented in CPT-approved literature.
 #'
 #' @source [AMA Category III Codes](https://www.ama-assn.org/practice-management/cpt/category-iii-codes)
-#'
 #' @name hcpcs
-#'
 #' @param hcpcs `<chr>` vector of possible HCPCS codes
-#'
 #' @param df `<data.frame>` containing a column named `hcpcs`
-#'
 #' @returns `<lgl>` `TRUE` if valid, otherwise `FALSE`
-#'
 #' @examples
 #' x <- c("T1503", "G0478", "81301", "69641", "0583F", "0779T", NA, "1164")
 #' y <- c("39503", "99215", "99140", "70010", "0222U", "V5299", "7010F")
 #' x[which(is_hcpcs(x))]
 #' x[which(!is_hcpcs(x))]
-#'
-#' fastplyr::new_tbl(hcpcs = c(x, y)) |>
-#'    classify_hcpcs()
+#' data.frame(hcpcs = c(x, y)) |> classify_hcpcs()
 NULL
 
 #' @rdname hcpcs

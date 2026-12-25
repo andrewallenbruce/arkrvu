@@ -1,6 +1,6 @@
 #' RVU Information Tables
 #'
-#' @param years `<int>` RVU source file year
+#' @param years `<int>` RVU source file year, 2003-2027
 #' @param dos `<Date>` Date of Service, in the form YYYY-MM-DD
 #' @name link_tables
 #' @returns `<tibble>` containing RVU information
@@ -18,8 +18,8 @@ rvu_link_table <- function(years) {
   if (missing(years)) {
     return(get_pin("rvu_link_table"))
   }
-
-  collapse::sbt(get_pin("rvu_link_table"), year %iin% years)
+  links <- get_pin("rvu_link_table")
+  collapse::ss(links, links$year %iin% years)
 }
 
 #' @rdname link_tables
@@ -28,8 +28,8 @@ rvu_zip_links <- function(years) {
   if (missing(years)) {
     return(get_pin("rvu_zip_links"))
   }
-
-  collapse::sbt(get_pin("rvu_zip_links"), year %iin% years)
+  zips <- get_pin("rvu_zip_links")
+  collapse::ss(zips, zips$year %iin% years)
 }
 
 #' @rdname link_tables

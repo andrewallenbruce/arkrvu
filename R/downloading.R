@@ -4,12 +4,9 @@
 #' internally to populate and update the `rvu_link_table` dataset.
 #'
 #' @returns `<tibble>` containing year, file, and url of RVU source files
-#'
 #' @examplesIf FALSE
 #' download_rvu_link_table()
-#'
 #' @keywords internal
-#'
 #' @export
 download_rvu_link_table <- function() {
   x <- rvest::read_html(
@@ -20,10 +17,10 @@ download_rvu_link_table <- function() {
   )
 
   table <- rvest::html_table(x) |>
-    purrr::pluck(1) |>
+    purrr::pluck(1L) |>
     rlang::set_names(c("year", "file")) |>
     collapse::mtt(
-      year = strtoi(stringr::str_extract(
+      year = as.integer(stringr::str_extract(
         year,
         stringr::regex("[12]{1}[0-9]{3}")
       )),
@@ -46,11 +43,7 @@ download_rvu_link_table <- function() {
       )
     )
   }
-
-  fastplyr::f_bind_cols(
-    table,
-    url = paste0("https://www.cms.gov", urls)
-  )
+  cheapr::col_c(table, url = paste0("https://www.cms.gov", urls))
 }
 
 #' Download RVU Zip File Link Table
@@ -59,20 +52,16 @@ download_rvu_link_table <- function() {
 #' internally to populate and update the `rvu_zip_links` dataset.
 #'
 #' @param years `<int>` year(s) of RVU source file, available in `rvu_link_table()`
-#'
 #' @returns `<tibble>` containing year, file, and url of RVU source files
-#'
 #' @examplesIf FALSE
 #' download_rvu_zip_links(years = 2024)
-#'
 #' @keywords internal
-#'
 #' @export
-download_rvu_zip_links <- function(years, urls) {
-  rlang::check_exclusive(years, urls)
-
-  if (!missing(years)) {
-    urls <- rvu_link_table(years)$url
+download_rvu_zip_links <- function(years) {
+  urls <- if (!missing(years)) {
+    rvu_link_table(years)$url
+  } else {
+    rvu_link_table()$url
   }
 
   try_read_html <- function(x) {
@@ -85,23 +74,20 @@ download_rvu_zip_links <- function(years, urls) {
   res <- purrr::map(
     urls,
     try_read_html,
-    .progress = stringr::str_glue(
-      "Downloading {length(urls)} Pages"
-    )
+    .progress = stringr::str_glue("Downloading {length(urls)} Pages")
   )
 
-  urls <- purrr::discard(res, function(x) inherits(x, "xml_document")) |>
+  urls <- purrr::discard(res, \(x) inherits(x, "xml_document")) |>
     unlist(use.names = FALSE)
 
   if (rlang::has_length(urls)) {
     cli::cli_warn("{.pkg {length(urls)}} {.emph url{?s}} errored.")
     return(
       list(
-        success = purrr::keep(res, function(x) inherits(x, "xml_document")),
+        success = purrr::keep(res, \(x) inherits(x, "xml_document")),
         error = urls
       )
     )
   }
-
   return(res)
 }

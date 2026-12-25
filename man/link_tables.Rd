@@ -14,7 +14,7 @@ rvu_zip_links(years)
 conversion_factor(dos)
 }
 \arguments{
-\item{years}{\verb{<int>} RVU source file year}
+\item{years}{\verb{<int>} RVU source file year, 2003-2027}
 
 \item{dos}{\verb{<Date>} Date of Service, in the form YYYY-MM-DD}
 }
