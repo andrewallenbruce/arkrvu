@@ -155,25 +155,21 @@ x[which(is_hcpcs(x))]
 #> [1] "T1503" "G0478" "81301" "69641" "0583F" "0779T"
 x[which(!is_hcpcs(x))]
 #> [1] NA     "1164"
-
-fastplyr::new_tbl(hcpcs = c(x, y)) |>
-   classify_hcpcs()
-#> # A tibble: 15 × 4
-#>    hcpcs type  level    section                
-#>  * <chr> <chr> <chr>    <chr>                  
-#>  1 T1503 HCPCS HCPCS II Medicaid               
-#>  2 G0478 HCPCS HCPCS II Professional           
-#>  3 81301 CPT   CPT I    Pathology              
-#>  4 69641 CPT   CPT I    Surgery                
-#>  5 0583F CPT   CPT II   Performance Measurement
-#>  6 0779T CPT   CPT III  New Technology         
-#>  7 NA    NA    NA       NA                     
-#>  8 1164  NA    NA       NA                     
-#>  9 39503 CPT   CPT I    Surgery                
-#> 10 99215 CPT   CPT I    E&M                    
-#> 11 99140 CPT   CPT I    Anesthesiology         
-#> 12 70010 CPT   CPT I    Radiology              
-#> 13 0222U CPT   CPT I    Laboratory             
-#> 14 V5299 HCPCS HCPCS II Vision-Hearing-Speech  
-#> 15 7010F CPT   CPT II   Performance Measurement
+data.frame(hcpcs = c(x, y)) |> classify_hcpcs()
+#>    hcpcs  type    level                 section
+#> 1  T1503 HCPCS HCPCS II                Medicaid
+#> 2  G0478 HCPCS HCPCS II            Professional
+#> 3  81301   CPT    CPT I               Pathology
+#> 4  69641   CPT    CPT I                 Surgery
+#> 5  0583F   CPT   CPT II Performance Measurement
+#> 6  0779T   CPT  CPT III          New Technology
+#> 7   <NA>  <NA>     <NA>                    <NA>
+#> 8   1164  <NA>     <NA>                    <NA>
+#> 9  39503   CPT    CPT I                 Surgery
+#> 10 99215   CPT    CPT I                     E&M
+#> 11 99140   CPT    CPT I          Anesthesiology
+#> 12 70010   CPT    CPT I               Radiology
+#> 13 0222U   CPT    CPT I              Laboratory
+#> 14 V5299 HCPCS HCPCS II   Vision-Hearing-Speech
+#> 15 7010F   CPT   CPT II Performance Measurement
 ```

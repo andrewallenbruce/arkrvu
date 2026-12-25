@@ -1,5 +1,9 @@
 # Changelog
 
+## arkrvu 0.0.1.9043
+
+- refactored download workflow
+
 ## arkrvu 0.0.1.9042
 
 - internal data structure work
@@ -99,8 +103,7 @@
 
 ## arkrvu 0.0.1.9020
 
-- added
-  [`parse_rvu_zip_links()`](https://andrewallenbruce.github.io/arkrvu/reference/parse_rvu_zip_links.md)
+- added `parse_rvu_zip_links()`
 - added 2017 to `rvu_zip_links` data
 
 ## arkrvu 0.0.1.9019

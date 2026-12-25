@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">arkrvu</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9042</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9043</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -180,27 +180,23 @@ requirements:</p><ul><li><p>Necessary devices/drugs have received FDA clearance/
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "T1503" "G0478" "81301" "69641" "0583F" "0779T"</span>
 <span class="r-in"><span><span class="va">x</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="op">!</span><span class="fu">is_hcpcs</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] NA     "1164"</span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">fastplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/fastplyr/man/new_tbl.html" class="external-link">new_tbl</a></span><span class="op">(</span>hcpcs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>   <span class="fu">classify_hcpcs</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 15 × 4</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    hcpcs type  level    section                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> T1503 HCPCS HCPCS II Medicaid               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> G0478 HCPCS HCPCS II Professional           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 81301 CPT   CPT I    Pathology              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 69641 CPT   CPT I    Surgery                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 0583F CPT   CPT II   Performance Measurement</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 0779T CPT   CPT III  New Technology         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 1164  <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span>                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 39503 CPT   CPT I    Surgery                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 99215 CPT   CPT I    E&amp;M                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 99140 CPT   CPT I    Anesthesiology         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> 70010 CPT   CPT I    Radiology              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> 0222U CPT   CPT I    Laboratory             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">14</span> V5299 HCPCS HCPCS II Vision-Hearing-Speech  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">15</span> 7010F CPT   CPT II   Performance Measurement</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>hcpcs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">classify_hcpcs</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    hcpcs  type    level                 section</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  T1503 HCPCS HCPCS II                Medicaid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  G0478 HCPCS HCPCS II            Professional</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  81301   CPT    CPT I               Pathology</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  69641   CPT    CPT I                 Surgery</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0583F   CPT   CPT II Performance Measurement</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  0779T   CPT  CPT III          New Technology</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   &lt;NA&gt;  &lt;NA&gt;     &lt;NA&gt;                    &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   1164  &lt;NA&gt;     &lt;NA&gt;                    &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  39503   CPT    CPT I                 Surgery</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 99215   CPT    CPT I                     E&amp;M</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 99140   CPT    CPT I          Anesthesiology</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 70010   CPT    CPT I               Radiology</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 0222U   CPT    CPT I              Laboratory</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 V5299 HCPCS HCPCS II   Vision-Hearing-Speech</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 7010F   CPT   CPT II Performance Measurement</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
